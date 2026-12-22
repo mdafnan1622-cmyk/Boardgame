@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'maven3.9.12'
+        jdk 'jdk21'
+    }
+
+options {
+    skipDefaultCheckout(true)
+}
+
+
+stages {
+         stage('Checkout') {
+             steps {
+                checkout scm
+          }
+      }
+
+        stage('Build and Test') {
+    steps {
+        sh 'mvn clean package'
+    }
+
+    post {
+        always {
+            junit 'target/surefire-reports/TEST-*.xml'
+        }
+    }
+}
+        stage('artifact verfication') {
+            steps {
+                sh '''
+            test -s target/database_service_project-0.0.7-SNAPSHOT.jar
+            ls -lh target/database_service_project-0.0.7-SNAPSHOT.jar
+        '''
+            }
+        }
+       
+    }
+post {
+    success {
+        archiveArtifacts artifacts: 'target/*.jar',
+                         fingerprint: true
+    }
+}
+}
