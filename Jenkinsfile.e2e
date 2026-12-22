@@ -37,7 +37,13 @@ stages {
         '''
             }
         }
-       
+      stage(' Docker build') {
+           steps {
+       sh " docker build -f Dockerfile.e2e -t afnan1212/boardgame:${env.BUILD_NUMBER} . "
+       sh " docker images afnan1212/boardgame:${env.BUILD_NUMBER} "
+}
+ }
+
     }
 post {
     success {
