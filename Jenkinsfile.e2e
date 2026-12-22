@@ -52,17 +52,19 @@ stage('Docker Push') {
             passwordVariable: 'DOCKER_PAT'
         )]) {
             sh '''
-                echo "$DOCKER_PAT" | docker login -u "$DOCKER_USER" --password-stdin
+                set +x
+                printf "%s" "$DOCKER_PAT" | docker login -u "$DOCKER_USER" --password-stdin
                 docker push afnan1212/boardgame:${BUILD_NUMBER}
             '''
-
         }
-post {
+    }
+
+    post {
         always {
             sh 'docker logout'
         }
     }
-    }
+}
 
     }
 post {
