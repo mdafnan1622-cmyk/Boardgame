@@ -1,0 +1,11 @@
+FROM eclipse-temurin:21-jdk
+
+ENV APP_HOME=/app
+
+COPY  target/*.jar $APP_HOME/app.jar
+
+WORKDIR $APP_HOME
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "app.jar"]
