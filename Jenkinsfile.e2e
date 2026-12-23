@@ -65,6 +65,15 @@ stage('Docker Push') {
         }
     }
 }
+stage('Deploy to Kubernetes') {
+    steps {
+        sh """
+            kubectl config use-context boardgame-context
+            kubectl set image deployment/boardgame boardgame=afnan1212/boardgame:${BUILD_NUMBER} -n boardgame-e2e
+            kubectl rollout status deployment/boardgame -n boardgame-e2e --timeout=180s
+        """
+    }
+}
 
     }
 post {
